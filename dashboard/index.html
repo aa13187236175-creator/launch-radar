@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="sub">Protocols that record no token yet, ranked by what their token would be worth if their record stayed as it is.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<section class="model" id="model"></section>
+<div class="controls">
+  <input id="q" type="search" placeholder="Search name, slug or chain..." aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <select id="minv" aria-label="Minimum implied value">
+    <option value="0">Any implied value</option>
+    <option value="100000000">Implied &ge; $100M</option>
+    <option value="500000000">Implied &ge; $500M</option>
+    <option value="1000000000">Implied &ge; $1B</option>
+  </select>
+  <label class="chk"><input id="watch" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</div>
+<main class="layout">
+  <div class="boardwrap">
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="tvl" class="num">TVL</th><th data-k="chg" class="num">7d</th>
+        <th data-k="age" class="num">Age</th><th data-k="implied" class="num">Implied value</th><th data-k="ratio" class="num">Value / TVL</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <aside class="detail" id="detail"></aside>
+</main>
+<section class="live" id="live"></section>
+<footer>
+  <p>Implied value is this board's own model claim, not a prediction that a token will be issued or what it would trade at.
+  A protocol here <em>records no token</em> in the snapshot; that is DefiLlama's record, not proof none exists.
+  Snapshot: DefiLlama protocols API, sealed by the house; the board reads no live data.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
